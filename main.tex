@@ -1,0 +1,327 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={The second component in barely supercritical preferential attachment on a fixed vertex set},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Upper bound on the second largest component in barely supercritical preferential attachment without vertex growth}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\op}{o_{\mathrm{p}}}
+\newcommand{\Op}{O_{\mathrm{p}}}
+\newcommand{\CM}{\operatorname{CM}}
+\newcommand{\NB}{\operatorname{NB}}
+\newcommand{\rise}[2]{(#1)^{\overline{#2}}}
+\newcommand{\TV}{\operatorname{TV}}
+
+\title[Second component in supercritical preferential attachment]{The second component in barely supercritical preferential attachment on a fixed vertex set}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C80, 60C05}
+\keywords{Preferential attachment, fixed vertex set, second largest component, configuration model, barely supercritical regime}
+
+\begin{document}
+
+\begin{abstract}
+Fix $\alpha > 0$. Starting from the empty graph on $n$ vertices, iteratively add $m = \lfloor c n (1 + \varepsilon) \rfloor$ edges, where $c = \alpha / [2(\alpha + 1)]$, $\varepsilon > 0$, $\varepsilon \to 0$, and $n \varepsilon^3 \to \infty$, choosing each new edge between distinct nonadjacent vertices $v, w$ with probability proportional to $(d_v + \alpha)(d_w + \alpha)$. For every fixed $D > 2(\alpha + 2)/(\alpha + 1)$, we prove that the second largest component has at most $D \varepsilon^{-2} \log(n \varepsilon^3)$ vertices with high probability, establishing the same bound for the P\'olya multigraph and answering the upper-bound question in Problem~5.4 of Janson and Warnke. The proof combines the giant component law, exact component-removal regeneration, stochastic domination of the residual edge count, explicit control of the conditioning bias from selecting the unique largest component, and a subcritical configuration-model estimate.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}\label{sec:intro}
+
+Fix a positive attachment parameter $\alpha > 0$, and let $[n] = \{1, \dots, n\}$. Starting from the empty graph on $[n]$, construct the simple preferential attachment graph $G^\alpha_{n, m}$ after $m$ steps by adding at each step one edge between a pair of distinct nonadjacent vertices $\{v, w\}$ chosen with probability proportional to $(d_v + \alpha)(d_w + \alpha)$, where $d_v$ denotes the current degree of $v$. For any finite graph or multigraph $F$, let $L_i(F)$ denote the number of vertices in its $i$-th largest connected component (with ties broken arbitrarily and $L_i(F) = 0$ if $F$ has fewer than $i$ components). Throughout, all logarithms are natural, an event holds \emph{with high probability} if its probability tends to $1$ as $n \to \infty$, and $\op, \Op$ denote convergence to $0$ and boundedness in probability.
+
+Define the four $\alpha$-dependent constants
+\begin{equation}\label{eq:constants}
+c = \frac{\alpha}{2(\alpha + 1)}, \qquad g = \frac{2\alpha}{\alpha + 2}, \qquad r = \frac{\alpha + 2}{\alpha + 1}, \qquad K = 2 r = \frac{2(\alpha + 2)}{\alpha + 1}.
+\end{equation}
+Here $c n$ is the critical edge count for the emergence of the giant component, and $g$ is the leading coefficient of the barely supercritical giant component size established by Janson and Warnke~\cite{JW2021}. Our main result resolves the upper-bound question in~\cite[Section~5.4, Problem~5.4]{JW2021}.
+
+\begin{theorem}[Barely supercritical second-component upper bound]\label{thm:main}
+Fix $\alpha > 0$. Suppose $\varepsilon = \varepsilon(n) > 0$ satisfies $\varepsilon \to 0$ and $n \varepsilon^3 \to \infty$, and set $m = \lfloor c n (1 + \varepsilon) \rfloor$. Then for every fixed $D > K = 2(\alpha + 2)/(\alpha + 1)$,
+\begin{equation}\label{eq:main}
+\Prob\!\left(L_2(G^\alpha_{n, m}) > D \varepsilon^{-2} \log(n \varepsilon^3)\right) \longrightarrow 0 \qquad (n \to \infty).
+\end{equation}
+The same bound holds for the P\'olya multigraph $G^{\alpha, *}_{n, m}$ defined in Section~\ref{sec:removal}. In particular, $D_\alpha = 4(\alpha + 2)/(\alpha + 1)$ is an admissible constant in Problem~5.4 of~\cite{JW2021}.
+\end{theorem}
+
+Janson and Warnke~\cite{JW2021} proved the giant component law $L_1 = (g + \op(1))\varepsilon n$, $L_2 = \op(L_1)$ and the one-sided transfer between $G^{\alpha,*}_{n,m}$ and $G^\alpha_{n,m}$, and posed the second-component bound as Problem~5.4. Coulson and Perarnau~\cite{CP2023} established the sharp subcritical configuration-model largest-component estimate used in our proof. Chen~\cite{Chen2026} obtained the sharp subcritical preferential-attachment asymptotic with constant $K$ and proved regeneration after deleting a specified tree component, leaving supercritical Problem~5.4 open. While our subcritical lemma follows Chen's configuration-model approach (derived explicitly from~\cite{JW2021,CP2023} with full uniformity across all admissible pairs $(N, M)$), our main contribution extends exact component removal to arbitrary connected multigraphs (including loops and parallel edges) and rigorously controls the conditioning truncation induced by selecting the unique largest component.
+
+Intuitively, why does removing the barely supercritical giant component leave a subcritical preferential attachment graph with deficit $\delta \approx \varepsilon$? The factorized P\'olya-urn weight implies that conditioning on a \emph{specified} connected component $H$ on $k$ vertices with $l$ edges makes the complement an exact fresh urn multigraph $G^{\alpha,*}_{n-k, m-l}$. Because $H$ is connected, $l \ge k - 1$, so the residual edge count satisfies $m - l \le m - k + 1$. At the giant scale $k \approx g \varepsilon n$, the identity $(1 - c) g = 2c$ shows that deleting $k$ vertices and at least $k - 1$ edges drops the edge density from $c(1 + \varepsilon)$ down to $c(1 - \varepsilon)$, reflecting the graph symmetrically across criticality. Conditioning instead on $H$ being the \emph{unique largest} component restricts the fresh residual to $\{L_1 < k\}$; because $L_1$ concentrates near $K \varepsilon^{-2} \log(n\varepsilon^3) \ll g \varepsilon n$, this truncation event has probability $1 - o(1)$ uniformly over all typical giants, inflating the tail probability by at most $1/(1 - o(1))$.
+
+Section~\ref{sec:removal} defines the P\'olya multigraph and proves exact specified-component removal and edge-count domination. Section~\ref{sec:subcritical} establishes the uniform subcritical upper bound (Lemma~\ref{lem:subcritical}). Section~\ref{sec:giant} illustrates selection bias exactly on a small graph and proves Theorem~\ref{thm:main}. Section~\ref{sec:computation} summarizes exact finite enumerations, empirical simulations, and open questions.
+
+\section{The P\'olya multigraph and exact component removal}\label{sec:removal}
+
+For integers $N \ge 1$ and $M \ge 0$, generate $2M$ endpoints $W_1, \dots, W_{2M} \in [N]$ via a P\'olya urn: after $j$ endpoints with current occurrence counts $(a_v)_{v \in [N]}$, select $v$ with probability $(\alpha + a_v)/(\alpha N + j)$, and pair consecutive endpoints $\{W_{2t-1}, W_{2t}\}$ ($1 \le t \le M$) to form the multigraph $G^{\alpha,*}_{N, M}$. A loop adds $2$ to its vertex degree. Writing $a_{uv}$ for the multiplicity of $\{u, v\}$ (including loops $a_{vv}$) and $\rise{z}{j} = z(z+1)\cdots(z+j-1)$ ($\rise{z}{0} = 1$), define the factorized weight of a labelled multigraph $F$ on $[N]$ with $M$ edges by
+\[
+w_\alpha(F) = \frac{\prod_{v \in [N]} \rise{\alpha}{d_v(F)}}{\prod_{u < v} a_{uv}! \prod_{v \in [N]} 2^{a_{vv}} a_{vv}!}.
+\]
+Every endpoint sequence with degree sequence $(d_v)$ has probability $\prod_v \rise{\alpha}{d_v} / \rise{\alpha N}{2M}$, and there are $M!\, 2^{M - \sum_v a_{vv}} / \prod_{u \le v} a_{uv}!$ ordered oriented endpoint sequences producing $F$. Hence
+\begin{equation}\label{eq:mass}
+\Prob(G^{\alpha,*}_{N, M} = F) = \frac{2^M M!}{\rise{\alpha N}{2M}} w_\alpha(F).
+\end{equation}
+Therefore $w_\alpha(H \sqcup J) = w_\alpha(H) w_\alpha(J)$ factors cleanly over vertex-disjoint unions.
+
+\begin{lemma}[Exact specified-component removal and selection truncation]\label{lem:removal}
+Fix $A \subsetneq [n]$ of size $k < n$ and a connected labelled multigraph $H$ on $A$ with $l$ edges such that the event $E_H$ that $H$ is a connected component of $G^{\alpha,*}_{n, m}$ has positive probability. Then conditional on $E_H$, the induced multigraph on $[n] \setminus A$ (after relabelling to $[n - k]$) has the exact law $G^{\alpha,*}_{n - k, m - l}$. Conditional instead on the event $F_H$ that $H$ is the unique largest component of $G^{\alpha,*}_{n, m}$ (whenever $\Prob(F_H) > 0$), the residual multigraph has the truncated law
+\begin{equation}\label{eq:truncation}
+\mathcal{L}\bigl(G^{\alpha,*}_{n - k, m - l} \;\big|\; L_1 < k\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every multigraph $J$ on $[n] \setminus A$ with $m - l$ edges,~\eqref{eq:mass} gives $\Prob(G^{\alpha,*}_{n, m} = H \sqcup J) = C(n, m, H) w_\alpha(J)$, where $C(n, m, H)$ depends only on $n, m, H$. Normalizing over all such $J$ recovers~\eqref{eq:mass} on $(N, M) = (n - k, m - l)$, proving the first statement. Because $H$ is connected on $k$ vertices, $F_H = E_H \cap \{L_1(J) < k\}$, which yields~\eqref{eq:truncation}.
+\end{proof}
+
+Because the P\'olya urn generates $(G^{\alpha,*}_{N, M})_{M \ge 0}$ simultaneously on one probability space by adding edges, $L_1(G^{\alpha,*}_{N, M})$ is nondecreasing in $M$. Since any connected $H$ on $k$ vertices has $l \ge k - 1$ edges, whenever $k < n$ and $0 \le m - l \le m - k + 1$ we obtain the stochastic domination
+\begin{equation}\label{eq:domination}
+L_1(G^{\alpha,*}_{n - k, m - l}) \preceq L_1(G^{\alpha,*}_{n - k, m - k + 1}),
+\end{equation}
+which relies only on monotonicity of $L_1$ (whereas $L_2$ is not monotone under edge addition). Figure~\ref{fig:deficit} illustrates the coupling and resulting subcritical deficit.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_deficit_domination.pdf}
+\caption{Residual comparison and subcritical scale. (a) Exact specified-component regeneration coupled to $m - k + 1$ edges via $l \ge k - 1$, plus the largest-component truncation $L_1(J) < k$. (b) Exact residual deficit $\delta_k = 1 - (m - k + 1)/(c(n - k))$ evaluated at integer $k$ for $n = 320000$, $\varepsilon = 0.9 n^{-1/6}$, and three values of $\alpha$; at typical giant sizes $u = k/(g \varepsilon n) \to 1$, $\delta_k / \varepsilon \to 1$. (c) Boundary constant $K(\alpha) = 2(\alpha + 2)/(\alpha + 1)$; Theorem~\ref{thm:main} holds for every fixed $D > K(\alpha)$.}
+\label{fig:deficit}
+\end{figure}
+
+\section{Uniform subcritical upper bound}\label{sec:subcritical}
+
+\begin{lemma}[Subcritical multigraph bound]\label{lem:subcritical}
+Let $(N, M)$ run along any deterministic sequence with $N \to \infty$, $M \ge 0$, and $\delta = 1 - M/(c N)$ satisfying $\delta > 0$, $\delta \to 0$, and $N \delta^3 \to \infty$. Then for every fixed $B > K = 2(\alpha + 2)/(\alpha + 1)$,
+\begin{equation}\label{eq:subcritical}
+\Prob\!\left(L_1(G^{\alpha,*}_{N, M}) > B \delta^{-2} \log(N \delta^3)\right) \longrightarrow 0.
+\end{equation}
+\end{lemma}
+
+We apply Theorem~1.5 of Coulson and Perarnau~\cite{CP2023} to the configuration model $\CM(d)$ on a deterministic degree sequence $d = (d_1, \dots, d_N)$ with positive even total degree $\ell_N = \sum_v d_v$ and maximum degree $\Delta_N = \max_v d_v$. Letting $D_N$ be the degree of a uniform vertex and $D_N^\star$ its size-biased distribution $\Prob(D_N^\star = j) = j \Prob(D_N = j) / \E D_N$, define
+\[
+\eta_N = D_N^\star - 2, \qquad Q_N = \E \eta_N, \qquad R_N = \E \eta_N^2, \qquad \phi_N(\theta) = \E e^{\theta \eta_N}.
+\]
+Under empirical convergence of $D_N$ to a limit $Y$ with positive mass outside $\{0, 2\}$ and matching lattice span, $Q_N \to 0$, $\E D_N^4 \le \Delta_N^{1/2}$, $\Delta_N \le N^{1/6}$, and $\theta_N \ell_N / T_N \to \infty$ (where $\theta_N \in (0, 1)$ is the smallest positive root of $\phi_N'(\theta) = 0$ and $a_N = -\log \phi_N(\theta_N)$), Theorem~1.5 of~\cite{CP2023} implies that $L_1(\CM(d)) \le (1 + u) T_N$ with high probability for every fixed $u > 0$, where
+\begin{equation}\label{eq:T}
+T_N = \frac{1}{a_N}\!\left[\log N + \frac{3}{2} \log a_N - \frac{1}{2} \log \phi_N''(\theta_N) + \log \E(D_N e^{\theta_N D_N})\right].
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:subcritical}]
+By~\cite[Theorem~2.4]{JW2021}, conditionally on its degree sequence $d$, $G^{\alpha,*}_{N, M}$ has the distribution $\CM(d)$. Let $\mu_j = N^{-1} \sum_v d_v^j$ and $\pi_j = N^{-1} \#\{v : d_v = j\}$. By~\cite[Theorem~2.5 and Remark~2.6]{JW2021}, for each fixed $j \ge 0$,
+\begin{equation}\label{eq:moments}
+\mu_j = \E Y_N^j + \Op(N^{-1/2}), \qquad \pi_j = \Prob(Y_N = j) + \Op(N^{-1/2}),
+\end{equation}
+where $Y_N \sim \NB(\alpha, p_N)$ has $\Prob(Y_N = j) = \rise{\alpha}{j}(1 - p_N)^\alpha p_N^j / j!$ with $p_N = 2M / (\alpha N + 2M) = (1 - \delta)/(\alpha + 2 - \delta)$. As $N \to \infty$, $Y_N \to Y \sim \NB(\alpha, 1/(\alpha + 2))$, which assigns positive probability to every nonnegative integer (lattice span $1$). Since $Y_N^\star - 1 \sim \NB(\alpha + 1, p_N)$ has mean $1 - \delta$ and variance $(1 - \delta)(\alpha + 2 - \delta)/(\alpha + 1)$, the identities $Q_N = \mu_2/\mu_1 - 2$ and $R_N = \mu_3/\mu_1 - 4\mu_2/\mu_1 + 4$ together with $N^{-1/2} = o(\delta)$ (since $N \delta^3 \to \infty$) yield
+\begin{equation}\label{eq:QR}
+Q_N = -\delta + \op(\delta), \qquad R_N = r + \op(1).
+\end{equation}
+
+To control the exponential moment uniformly, embed the urn into $N$ independent birth processes $B_v(t)$ starting at $0$ and jumping $j \to j + 1$ at rate $j + \alpha$, so that $d_v = B_v(\tau)$ at the time $\tau$ of the $2M$-th total jump. At $t_0 = \log(1 + 2/\alpha)$, $B_v(t_0) \sim \NB(\alpha, 2/(\alpha + 2))$ has mean $2$, whereas $2M/N = \alpha(1 - \delta)/(\alpha + 1) < 1$ eventually; thus $\Prob(\tau > t_0) = o(1)$ by the law of large numbers. Choosing $\beta > 0$ with $2 e^{2\beta} < \alpha + 2$, we have $\E[B_v(t_0)^4 e^{\beta B_v(t_0)}] < \infty$, so there exists a constant $C < \infty$ such that with high probability
+\begin{equation}\label{eq:expmoment}
+\frac{1}{N} \sum_{v=1}^N d_v^4 e^{\beta d_v} \le C,
+\end{equation}
+which in particular forces $\Delta_N = O(\log N) \le N^{1/6}$.
+
+Choose deterministic good sets $\mathcal{D}_N$ of degree sequences with $\Prob(d \in \mathcal{D}_N) \to 1$ on which~\eqref{eq:moments} (for $j \le 3$ and $\pi_j$ up to a diverging cutoff $J_N$), bounded $\mu_4$,~\eqref{eq:QR}, and~\eqref{eq:expmoment} all hold with deterministic vanishing error tolerances. For any deterministic selection $d_N \in \mathcal{D}_N$, positive limiting mass at every integer forces $\Delta_N \to \infty$ and $\mu_4 \le \Delta_N^{1/2}$ eventually. Removing isolated vertices (leaving $N_+ = N(\Prob(Y > 0) + o(1))$ positive-degree vertices) leaves $\ell_N, \Delta_N$, the size-biased law $D_N^\star$, and $T_N$ unchanged (since $N_+ \E[D_N e^{\theta D_N} \mid D_N > 0] = N \E[D_N e^{\theta D_N}]$) and preserves $L_1$ once $M \ge 1$.
+
+On $\mathcal{D}_N$,~\eqref{eq:expmoment} and $\mu_1 \to \alpha/(\alpha + 1) > 0$ yield $\E[|\eta_N|^3 e^{\beta |\eta_N|/2}] = O(1)$, so Taylor expansion gives $\phi_N(\theta) = 1 + Q_N \theta + \frac{1}{2} R_N \theta^2 + O(\theta^3)$ and $\phi_N'(\theta) = Q_N + R_N \theta + O(\theta^2)$ uniformly for small $\theta \ge 0$. Strict convexity ($\phi_N'' > 0$) yields a unique positive root $\theta_N \in (0, 1)$ satisfying
+\[
+\theta_N = \frac{\delta}{r}(1 + o(1)), \qquad a_N = \frac{\delta^2}{2 r}(1 + o(1)), \qquad \phi_N''(\theta_N) = r + o(1), \qquad \E(D_N e^{\theta_N D_N}) \to \frac{\alpha}{\alpha + 1}.
+\]
+Substituting into~\eqref{eq:T} gives
+\begin{equation}\label{eq:Tsimplify}
+T_N = (2 r + o(1)) \delta^{-2} \log(N \delta^3) = (K + o(1)) \delta^{-2} \log(N \delta^3), \qquad \frac{\theta_N \ell_N}{T_N} \asymp \frac{N \delta^3}{\log(N \delta^3)} \longrightarrow \infty.
+\end{equation}
+Applying~\cite[Theorem~1.5]{CP2023} with fixed $u > 0$ satisfying $(1 + u)K < B$ yields $\Prob(L_1(\CM(d_N)) > B \delta^{-2} \log(N\delta^3)) \to 0$ for every selection $d_N \in \mathcal{D}_N$, hence uniformly over $\mathcal{D}_N$ by a standard subsequence contradiction. Averaging over $d$ using $\Prob(d \notin \mathcal{D}_N) = o(1)$ proves~\eqref{eq:subcritical}.
+\end{proof}
+
+\section{Selection truncation and proof of Theorem~\ref{thm:main}}\label{sec:giant}
+
+Before proving Theorem~\ref{thm:main}, we illustrate the distinction between specified-component removal ($E_H$) and unique-largest selection ($F_H$) on an exact finite graph.
+
+\begin{example}[Exact finite selection bias]\label{ex:selection}
+Take $n = 4, m = 4$ and let $H$ be the double edge on $\{0, 1\}$. By Lemma~\ref{lem:removal}, conditional on $E_H$ the complement on $\{2, 3\}$ has exact law $J \sim G^{\alpha,*}_{2, 2}$. The truncation event $\{L_1(J) < 2\}$ occurs precisely when both edges of $J$ are loops, i.e., $(a_{22}, a_{23}, a_{33}) \in \{(2, 0, 0), (1, 0, 1), (0, 0, 2)\}$. By~\eqref{eq:mass},
+\[
+\Prob(L_1(J) < 2) = \frac{2 \rise{\alpha}{4} + 2(\rise{\alpha}{2})^2}{\rise{2\alpha}{4}} = \frac{\alpha^2 + 3\alpha + 3}{(2\alpha + 1)(2\alpha + 3)},
+\]
+so the total-variation distance between the fresh residual law and the law conditional on $F_H$ is
+\begin{equation}\label{eq:TV}
+\TV\bigl(\mathcal{L}(J),\, \mathcal{L}(J \mid L_1(J) < 2)\bigr) = 1 - \Prob(L_1(J) < 2) = \frac{\alpha(3\alpha + 5)}{(2\alpha + 1)(2\alpha + 3)},
+\end{equation}
+which equals $8/15$ at $\alpha = 1$ and $13/32$ at $\alpha = 1/2$ (Figure~\ref{fig:selection}). Thus selection bias cannot be ignored in general; in the asymptotic regime below, we bound it explicitly.
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_selection_bias_exact.pdf}
+\caption{Exact selection bias for Example~\ref{ex:selection} ($n = 4, m = 4$, double-edge component $H$ on $\{0, 1\}$). (a) At $\alpha = 1$, fresh residual probabilities versus probabilities conditional on $F_H$, which exclude non-loop states and renormalize the remaining mass $7/15$. (b) Exact rational total-variation distance~\eqref{eq:TV}, verified by exhausting all $4^8 = 65536$ endpoint words ($715$ multigraphs) at five rational values $\alpha \in \{1/4, 1/2, 1, 2, 4\}$.}
+\label{fig:selection}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $x = n \varepsilon^3 \to \infty$ and $s_n = \varepsilon^{-2} \log x$. By~\cite[Theorem~2.1]{JW2021}, the P\'olya multigraph $G^{\alpha,*}_{n, m}$ satisfies $L_1 = (g + \op(1))\varepsilon n$ and $L_2 = \op(L_1)$. Choose a deterministic sequence $a_n \downarrow 0$ slowly enough that with probability $1 - o(1)$, $G^{\alpha,*}_{n, m}$ has a unique largest component whose order $k$ lies in the integer interval
+\[
+I_n = \bigl\{k \in \mathbb{Z} : \bigl|k / (g \varepsilon n) - 1\bigr| \le a_n\bigr\}.
+\]
+For each $k \in I_n$, put $N_k = n - k$, $M_k = m - k + 1$, and $\delta_k = 1 - M_k / (c N_k)$. Writing $m = c n (1 + \varepsilon) - \xi_n$ with $\xi_n \in [0, 1)$ and $k = g \varepsilon n (1 + h)$ with $|h| \le a_n$, the identity $(1 - c) g = 2 c$ yields
+\begin{equation}\label{eq:deltak}
+\delta_k = \frac{(1 - c) k - c n \varepsilon + \xi_n - 1}{c (n - k)}, \qquad \frac{\delta_k}{\varepsilon} = \frac{1 + 2 h + (\xi_n - 1)/(c n \varepsilon)}{1 - k / n} = 1 + o(1)
+\end{equation}
+uniformly for $k \in I_n$ (since $n \varepsilon \to \infty$). Consequently $N_k / n \to 1$, $N_k \delta_k^3 = (1 + o(1)) x \to \infty$, and
+\begin{equation}\label{eq:scale}
+\delta_k^{-2} \log(N_k \delta_k^3) = (1 + o(1)) s_n \qquad \text{uniformly for } k \in I_n,
+\end{equation}
+because $\log(N_k \delta_k^3) = \log x + o(1)$ while $\log x \to \infty$.
+
+Fix $B$ with $K < B < D$. Applying Lemma~\ref{lem:subcritical} along any maximizing subsequence shows (without any union bound over $I_n$) that
+\begin{equation}\label{eq:qn}
+q_n := \sup_{k \in I_n} \Prob\!\left(L_1(G^{\alpha,*}_{N_k, M_k}) > D s_n\right) \longrightarrow 0.
+\end{equation}
+Now let $H$ be any connected labelled multigraph on $A \subsetneq [n]$ with $k \in I_n$ vertices and $l$ edges such that $\Prob(F_H) > 0$. Since $l \ge k - 1$, Lemma~\ref{lem:removal} and~\eqref{eq:domination} give
+\[
+\Prob\!\left(L_1(G^{\alpha,*}_{n - k, m - l}) > D s_n\right) \le q_n.
+\]
+Moreover, uniformly over $k \in I_n$, $D s_n / k \sim (D / g) (\log x) / x \to 0$, so $D s_n < k$ for all sufficiently large $n$. Hence $\Prob(L_1(G^{\alpha,*}_{n - k, m - l}) < k) \ge 1 - q_n$. On $F_H$, $L_2(G^{\alpha,*}_{n, m})$ equals $L_1$ of the residual multigraph, so~\eqref{eq:truncation} implies
+\begin{equation}\label{eq:conderr}
+\Prob\bigl(L_2(G^{\alpha,*}_{n, m}) > D s_n \;\big|\; F_H\bigr) \le \frac{q_n}{1 - q_n}
+\end{equation}
+for every $H$ with $|V(H)| \in I_n$ and $\Prob(F_H) > 0$. Because the events $F_H$ are pairwise disjoint and their union over $|V(H)| \in I_n$ has probability $1 - o(1)$, summing~\eqref{eq:conderr} gives
+\[
+\Prob\!\left(L_2(G^{\alpha,*}_{n, m}) > D s_n\right) \le o(1) + \frac{q_n}{1 - q_n} \longrightarrow 0,
+\]
+proving the multigraph assertion.
+
+Finally, let $\mathcal{B}_n$ be the set of simple graphs on $[n]$ with $L_2 > D s_n$. Since $m = O(n)$ and $\alpha > 0$ is fixed,~\cite[Theorem~2.2]{JW2021} supplies a constant $C_{\mathrm{tr}} < \infty$ such that
+\[
+\Prob(G^\alpha_{n, m} \in \mathcal{B}_n) \le C_{\mathrm{tr}}\,\Prob(G^{\alpha,*}_{n, m} \in \mathcal{B}_n) + o(1) \longrightarrow 0,
+\]
+completing the proof for the simple process $G^\alpha_{n, m}$.
+\end{proof}
+
+\section{Finite enumerations, simulations, and open questions}\label{sec:computation}
+
+Three standalone Python scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}) accompany this paper. In exact rational arithmetic, \texttt{audit.py} and \texttt{independent\_audit.py} exhaust all $4^8 = 65536$ endpoint words ($715$ multigraphs) for $(n, m) = (4, 4)$ across $\alpha \in \{1/4, 1/2, 1, 2, 4\}$, confirming~\eqref{eq:mass}, exact specified-component regeneration, and the selection-bias formula~\eqref{eq:TV}, alongside exact rational checks of~\eqref{eq:constants},~\eqref{eq:deltak}, and the negative-binomial size-biased moments in Lemma~\ref{lem:subcritical}. In addition, \texttt{explore.py} runs 54 empirical simple-process simulations across $\alpha \in \{1/4, 1, 4\}$, $n \in \{20000, 80000, 320000\}$, and two supercritical regimes ($\varepsilon = 0.9 n^{-1/6}$ and $\varepsilon = (10 \log\log n / n)^{1/3}$, three seeds per pair), illustrated in Figure~\ref{fig:runs}. These finite simulations serve purely as illustrations of the normalization scale $s_n$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_supercritical_L2_runs.pdf}
+\caption{All 54 simple-process observations normalized by $s_n = \varepsilon^{-2} \log(n\varepsilon^3)$ across $\alpha \in \{1/4, 1, 4\}$, $n \in \{20000, 80000, 320000\}$, and three seeds per pair in two supercritical regimes: (a) $\varepsilon = 0.9 n^{-1/6}$ ($x \in [103, 412]$) and (b) $\varepsilon = (10 \log\log n / n)^{1/3}$ ($x \in [23, 25]$). The solid curve marks $K(\alpha) = 2(\alpha + 2)/(\alpha + 1)$.}
+\label{fig:runs}
+\end{figure}
+
+Several natural questions remain open beyond Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item \emph{Sharpness and matching lower bound.} Does $L_2(G^\alpha_{n, m}) / (\varepsilon^{-2} \log(n\varepsilon^3)) \xrightarrow{\Prob} K = 2(\alpha + 2)/(\alpha + 1)$ hold, matching Chen's subcritical constant~\cite{Chen2026}? Our argument requires fixed $D > K$ and does not establish a matching lower bound or treat $D = K$.
+\item \emph{Varying $\alpha$ and distributional limit.} Extending the upper bound to $\alpha = \alpha(n) \to 0$ or $\alpha(n) \to \infty$, and determining the limiting distribution of $L_2(G^\alpha_{n, m})$ after centering, remain open.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the prior work of Janson and Warnke~\cite{JW2021} on preferential attachment on a fixed vertex set and of Coulson and Perarnau~\cite{CP2023} on subcritical configuration models. It also builds on Chen's subcritical preferential-attachment analysis~\cite{Chen2026}, explicitly distinguishing those prior results from the general multigraph component-removal lemma, selection-truncation bound, and barely supercritical second-component upper bound proved here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/second-component-supercritical-preferential-attachment}
+archive the LaTeX source files, vector figures, verification outputs, and all three Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{JW2021,CP2023,Chen2026}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the exact $(n, m) = (4, 4)$ selection-bias witness), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and overly broad claims (such as treating the selected residual as unconditioned, claiming $D = K$, or asserting a matching lower bound) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic (tolerance $0$) across 327680 endpoint-word cases ($65536$ words for $(n, m) = (4, 4)$ across five rational values $1/4 \le \alpha \le 4$) and exact rational identity checks alongside 54 seeded simple-process floating-point simulations across the parameter ranges $20000 \le n \le 320000$ and $1/4 \le \alpha \le 4$ (tolerance $10^{-12}$ on ratio recomputations), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$\alpha, n, m, N, M$ & Attachment parameter, vertex and edge counts (original and residual) & Sections~\ref{sec:intro}--\ref{sec:removal} \\
+$G^\alpha_{n,m}, G^{\alpha,*}_{N,M}$ & Simple preferential attachment graph and P\'olya multigraph & Sections~\ref{sec:intro}--\ref{sec:removal} \\
+$L_i(F), \varepsilon, \delta$ & Order of $i$-th largest component, supercritical excess, subcritical deficit & Sections~\ref{sec:intro}, \ref{sec:subcritical} \\
+$c, g, r, K, D$ & Constants $\alpha/[2(\alpha+1)]$, $2\alpha/(\alpha+2)$, $(\alpha+2)/(\alpha+1)$, $2r$, bound $> K$ & Section~\ref{sec:intro} \\
+$A, H, k, l, J$ & Specified vertex set, connected component ($k$ vertices, $l$ edges), complement & Section~\ref{sec:removal} \\
+$E_H, F_H, w_\alpha, a_{uv}$ & Component event, unique-largest event, factorized weight, multiplicities & Section~\ref{sec:removal} \\
+$\CM(d), D_N, D_N^\star, \Delta_N$ & Configuration model, empirical degree, size-biased degree, max degree & Section~\ref{sec:subcritical} \\
+$\eta_N, Q_N, R_N, \phi_N$ & Size-biased excess $D_N^\star - 2$, its mean, second moment, MGF & Section~\ref{sec:subcritical} \\
+$\theta_N, a_N, T_N, \mathcal{D}_N$ & Saddle point, rate $-\log\phi_N(\theta_N)$, CM threshold, good degree sets & Section~\ref{sec:subcritical} \\
+$Y_N, Y, p_N, B_v(t)$ & Negative binomial reference degrees, parameter, birth processes & Section~\ref{sec:subcritical} \\
+$x, s_n, I_n, \delta_k, q_n$ & $n\varepsilon^3$, $\varepsilon^{-2}\log x$, typical giant interval, residual deficit, max tail & Section~\ref{sec:giant} \\
+$\TV, \xi_n, C_{\mathrm{tr}}$ & Total-variation distance, edge rounding error, multigraph-to-simple constant & Section~\ref{sec:giant} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Chen2026}
+Y. Chen,
+\emph{Sharp asymptotics for the largest component in the subcritical regime of preferential attachment without vertex growth},
+arXiv:2607.00731, 2026.
+
+\bibitem{CP2023}
+M. Coulson and G. Perarnau,
+\emph{Largest component of subcritical random graphs with given degree sequence},
+Electron. J. Probab. 28 (2023), 1--28, doi:10.1214/23-EJP921.
+
+\bibitem{JW2021}
+S. Janson and L. Warnke,
+\emph{Preferential attachment without vertex growth: emergence of the giant component},
+Ann. Appl. Probab. 31 (2021), 1523--1547, doi:10.1214/20-AAP1610.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
