@@ -1,6 +1,6 @@
 # The second component in barely supercritical preferential attachment on a fixed vertex set
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 Fix $\alpha > 0$, let $c = \alpha/[2(\alpha + 1)]$, and consider the simple preferential attachment graph $G^\alpha_{n, m}$ (and its P\'olya multigraph $G^{\alpha,*}_{n, m}$) on $n$ vertices with $m = \lfloor c n (1 + \varepsilon) \rfloor$ edges, where $\varepsilon > 0$, $\varepsilon \to 0$, and $n \varepsilon^3 \to \infty$. For every fixed $D > 2(\alpha + 2)/(\alpha + 1)$, we prove that
